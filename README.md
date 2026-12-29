@@ -1,8 +1,6 @@
-# DevInsight AI Lite - Week 01
-
+ # Complete Week 01 Python Issue Processing Utility
 ## Students
-Add your real student names and GitHub usernames here.
-
+mahmoud ababneh \ mahmoud22-byte
 ## Project
 A Python command-line utility that reads fictional software issues from JSON, validates them, searches by ID, sorts by priority, and prints a summary. It uses only the Python standard library.
 
