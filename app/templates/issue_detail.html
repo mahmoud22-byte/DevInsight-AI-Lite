@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Issue #{{ issue.issue_id }} | DevInsight AI Lite{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h3 mb-0">Issue #{{ issue.issue_id }}: {{ issue.title }}</h1>
+  <div class="d-flex gap-2">
+    <a href="/" class="btn btn-outline-secondary btn-sm">← Back</a>
+    <a href="/issues/{{ issue.issue_id }}/edit" class="btn btn-primary btn-sm">Edit</a>
+    <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteIssueConfirm({{ issue.issue_id }})">
+      Delete
+    </button>
+  </div>
+</div>
+
+<div id="action-feedback"></div>
+
+{% if msg %}
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    {{ msg }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+{% endif %}
+{% if err %}
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    {{ err }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-12 col-lg-8">
+    <div class="card issue-card p-4 mb-4">
+      <h2 class="h6 text-muted text-uppercase mb-2">Description</h2>
+      <p class="mb-0" style="white-space: pre-wrap;">{{ issue.description }}</p>
+    </div>
+
+    <div class="card issue-card p-4">
+      <h2 class="h6 text-muted text-uppercase mb-3">Status History</h2>
+      {% if history %}
+        <ul class="list-group list-group-flush">
+          {% for h in history %}
+            <li class="list-group-item px-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <span>
+                <span class="badge bg-secondary">{{ h.old_status }}</span>
+                →
+                <span class="badge bg-primary">{{ h.new_status }}</span>
+              </span>
+              <span class="text-muted small">{{ h.changed_at.strftime("%Y-%m-%d %H:%M UTC") }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mb-0 small">No status changes recorded yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="card issue-card p-4">
+      <h2 class="h6 text-muted text-uppercase mb-3">Details</h2>
+      <dl class="row mb-3">
+        <dt class="col-5 text-muted">Priority</dt>
+        <dd class="col-7">
+          <span class="badge badge-priority-{{ issue.priority | lower }}">{{ issue.priority }}</span>
+        </dd>
+        <dt class="col-5 text-muted">Status</dt>
+        <dd class="col-7"><span class="badge bg-secondary">{{ issue.status }}</span></dd>
+        <dt class="col-5 text-muted">Reporter ID</dt>
+        <dd class="col-7">#{{ issue.reporter_id }}</dd>
+        <dt class="col-5 text-muted">Assignee ID</dt>
+        <dd class="col-7">{% if issue.assignee_id %}#{{ issue.assignee_id }}{% else %}Unassigned{% endif %}</dd>
+        <dt class="col-5 text-muted">Created</dt>
+        <dd class="col-7 small">{{ issue.created_at.strftime("%Y-%m-%d %H:%M") }}</dd>
+      </dl>
+
+      <label for="quick-status" class="form-label fw-semibold small">Quick Status Update</label>
+      <div class="d-grid gap-2">
+        {% for s in ["Open", "In Progress", "Resolved", "Closed"] %}
+          {% if s != issue.status %}
+            <button type="button" class="btn btn-outline-dark btn-sm" onclick="updateIssueStatus({{ issue.issue_id }}, '{{ s }}')">
+              Mark as {{ s }}
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

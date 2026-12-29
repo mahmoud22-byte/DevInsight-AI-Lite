@@ -49,3 +49,4 @@ class IssueHistory(Base):
     changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
 
     issue = relationship("Issue", back_populates="history")
+    actor = relationship("User", foreign_keys=[changed_by])

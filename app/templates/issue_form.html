@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "edit" %}Edit Issue #{{ issue.issue_id }}{% else %}Create Issue{% endif %} | DevInsight AI Lite{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 mb-0">
+        {% if mode == "edit" %}Edit Issue #{{ issue.issue_id }}{% else %}Create New Issue{% endif %}
+      </h1>
+      <a href="/" class="btn btn-outline-secondary btn-sm">← Back to list</a>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" class="card issue-card p-4" novalidate>
+      <div class="mb-3">
+        <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          maxlength="150"
+          required
+          class="form-control"
+          value="{{ form_data.get('title', issue.title if issue else '') }}"
+          placeholder="Short, clear summary (1–150 characters)"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          maxlength="2000"
+          required
+          class="form-control"
+          placeholder="Describe the issue and steps to reproduce..."
+        >{{ form_data.get('description', issue.description if issue else '') }}</textarea>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+          <label for="priority" class="form-label">Priority</label>
+          {% set current_priority = form_data.get('priority', issue.priority if issue else 'Medium') %}
+          <select id="priority" name="priority" class="form-select">
+            {% for p in ["Low", "Medium", "High"] %}
+              <option value="{{ p }}" {% if current_priority == p %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        {% if mode == "edit" %}
+          <div class="col-12 col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select">
+              {% for s in ["Open", "In Progress", "Resolved", "Closed"] %}
+                <option value="{{ s }}" {% if issue.status == s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% else %}
+          <div class="col-12 col-md-4">
+            <label for="reporter_id" class="form-label">Reporter <span class="text-danger">*</span></label>
+            <select id="reporter_id" name="reporter_id" class="form-select" required>
+              {% for u in users %}
+                <option value="{{ u.user_id }}">{{ u.name }} ({{ u.role }})</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
+
+        <div class="col-12 col-md-4">
+          <label for="assignee_id" class="form-label">Assignee (Developer)</label>
+          {% set current_assignee = issue.assignee_id if issue else None %}
+          <select id="assignee_id" name="assignee_id" class="form-select">
+            <option value="">Unassigned</option>
+            {% for d in developers %}
+              <option value="{{ d.user_id }}" {% if current_assignee == d.user_id %}selected{% endif %}>
+                {{ d.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 justify-content-end mt-2">
+        <a href="{% if issue %}/issues/{{ issue.issue_id }}/view{% else %}/{% endif %}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">
+          {% if mode == "edit" %}Save Changes{% else %}Create Issue{% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

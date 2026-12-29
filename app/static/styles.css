@@ -1,0 +1,41 @@
+body {
+  background-color: #f8f9fa;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.stat-card {
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.issue-card {
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.badge-priority-high {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.badge-priority-medium {
+  background-color: #fd7e14;
+  color: #fff;
+}
+
+.badge-priority-low {
+  background-color: #198754;
+  color: #fff;
+}
+
+@media (max-width: 576px) {
+  .table-responsive {
+    font-size: 0.9rem;
+  }
+}

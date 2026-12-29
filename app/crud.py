@@ -27,8 +27,12 @@ def create_user(db: Session, payload: UserCreate) -> User:
         raise
 
 
-def list_users(db: Session) -> list[User]:
-    return list(db.scalars(select(User).order_by(User.user_id.asc())).all())
+def list_users(db: Session, role: str | None = None) -> list[User]:
+    stmt = select(User)
+    if role:
+        stmt = stmt.where(User.role == role)
+    stmt = stmt.order_by(User.user_id.asc())
+    return list(db.scalars(stmt).all())
 
 
 def _validate_reporter_and_assignee(db: Session, reporter_id: int, assignee_id: int | None):
@@ -165,3 +169,12 @@ def delete_issue(db: Session, issue_id: int) -> bool:
     except SQLAlchemyError:
         db.rollback()
         raise
+
+
+def get_summary_counts(db: Session) -> dict[str, int]:
+    issues = list_issues(db)
+    summary = {"total": len(issues), "Open": 0, "In Progress": 0, "Resolved": 0, "Closed": 0}
+    for item in issues:
+        if item.status in summary:
+            summary[item.status] += 1
+    return summary
