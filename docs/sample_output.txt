@@ -1,0 +1,20 @@
+VALIDATION
+- Record 6: missing or empty title
+- Record 7: duplicate ID 1
+- Record 8: invalid priority
+
+SEARCH ID 2
+{"id": 2, "title": "Update profile layout", "priority": "Low", "status": "Closed"}
+
+SORTED BY PRIORITY (High to Low)
+1: Login button not working (High, Open)
+3: Incorrect dashboard total (High, In Progress)
+4: Add search filter (Medium, Open)
+2: Update profile layout (Low, Closed)
+5: Fix typo in help page (Low, Closed)
+
+SUMMARY
+Total: 8 | Valid: 5 | Invalid: 3
+Open: 2
+In Progress: 1
+Closed: 2
